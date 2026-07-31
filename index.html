@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacking...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: black;
+            overflow: hidden;
+            height: 100vh;
+            font-family: 'Courier New', monospace;
+        }
+        #matrix {
+            color: #00ff41;
+            font-size: 18px;
+            line-height: 1.2;
+            padding: 10px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            text-shadow: 0 0 8px #00ff41;
+            animation: blink 0.1s infinite alternate;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            100% { opacity: 0.95; }
+        }
+        .hack-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.85);
+            border: 3px solid #ff0040;
+            padding: 40px 60px;
+            text-align: center;
+            box-shadow: 0 0 80px #ff0040;
+            border-radius: 15px;
+            z-index: 10;
+        }
+        .hack-box h1 {
+            color: #ff0040;
+            font-size: 55px;
+            text-shadow: 0 0 40px #ff0040;
+            letter-spacing: 5px;
+            animation: pulse 0.8s infinite alternate;
+        }
+        .hack-box p {
+            color: #ff6666;
+            font-size: 20px;
+            margin-top: 15px;
+        }
+        .hack-box .progress {
+            color: #00ff41;
+            font-size: 16px;
+            margin-top: 20px;
+            background: #111;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #00ff41;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
+        .fake-alert {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            color: #ffaa00;
+            font-size: 14px;
+            background: #1a1a1a;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #ffaa00;
+            animation: blink 1s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- جعبه‌ی اصلی هک -->
+    <div class="hack-box">
+        <h1>⚠️ HACKED</h1>
+        <p>دسترسی به دوربین و میکروفون فعال شد</p>
+        <div class="progress">[████████░░░░] 78% در حال نفوذ...</div>
+        <p style="font-size:14px; color:#888; margin-top:20px;">IP: 192.168.1.45 | ایران</p>
+    </div>
+
+    <!-- هشدار پایین صفحه -->
+    <div class="fake-alert">🚨 دوربین شما در حال ارسال داده است...</div>
+
+    <!-- کدهای ماتریکسی در حال حرکت -->
+    <div id="matrix"></div>
+
+    <script>
+        // ---------- افکت ماتریکس (کدهای رندوم) ----------
+        const matrix = document.getElementById('matrix');
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+{}|:<>?~';
+        let matrixText = '';
+
+        function generateMatrix() {
+            let line = '';
+            for (let i = 0; i < 80; i++) {
+                line += chars[Math.floor(Math.random() * chars.length)] + ' ';
+            }
+            matrixText += line + '\n';
+            if (matrixText.split('\n').length > 50) {
+                matrixText = matrixText.split('\n').slice(20).join('\n');
+            }
+            matrix.textContent = matrixText;
+        }
+
+        setInterval(generateMatrix, 80);
+
+        // ---------- شمارش معکوس الکی ----------
+        let progress = 0;
+        setInterval(() => {
+            progress = Math.min(100, progress + Math.floor(Math.random() * 4) + 1);
+            document.querySelector('.progress').textContent = 
+                `[${'█'.repeat(Math.floor(progress / 5))}${'░'.repeat(20 - Math.floor(progress / 5))}] ${progress}% در حال نفوذ...`;
+            if (progress >= 100) {
+                document.querySelector('.progress').textContent = '✅ نفوذ کامل! گوشی در اختیار هکر';
+            }
+        }, 300);
+
+        // ---------- تغییر رندوم متن هشدار ----------
+        const alerts = [
+            '🚨 دوربین شما در حال ارسال داده است...',
+            '📸 عکس از شما گرفته شد!',
+            '🎤 میکروفون فعال شد...',
+            '📍 موقعیت مکانی: تهران',
+            '📱 اطلاعات گوشی در حال کپی...'
+        ];
+        setInterval(() => {
+            document.querySelector('.fake-alert').textContent = 
+                alerts[Math.floor(Math.random() * alerts.length)];
+        }, 2500);
+    </script>
+</body>
+</html>
